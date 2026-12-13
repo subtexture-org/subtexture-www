@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /robots.txt
+---
+# Everything here is public and meant to be read, by people, search engines and agents.
+User-agent: *
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}

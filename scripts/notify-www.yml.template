@@ -1,0 +1,31 @@
+# Template for .github/workflows/notify-www.yml in each component and kit repository.
+# Requires org secret SUBTEXTURE_WWW_DISPATCH_TOKEN (fine-grained PAT scoped to
+# subtexture-org/subtexture-www Contents: Read & Write or Actions trigger).
+name: Notify subtexture-www on docs or ontology updates
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "README.md"
+      - "docs/**"
+      - "ontology/**"
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger subtexture-www rebuild
+        env:
+          GH_TOKEN: ${{ secrets.SUBTEXTURE_WWW_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "SUBTEXTURE_WWW_DISPATCH_TOKEN not set; skipping dispatch"
+            exit 0
+          fi
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/subtexture-org/subtexture-www/dispatches \
+            -d '{"event_type":"docs-updated","client_payload":{"repo":"${{ github.repository }}","sha":"${{ github.sha }}"}}'

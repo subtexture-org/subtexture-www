@@ -1,0 +1,3 @@
+{% comment %} Finds the sidebar section the current page is in. Sets section_key and section_title. {% endcomment %}
+{% assign section_key = "start" %}{% assign section_title = "" %}
+{% for section in site.data.nav %}{% for item in section.pages %}{% if item.url == page.url %}{% assign section_key = section.key %}{% assign section_title = section.title %}{% assign section_first = section.pages | first %}{% endif %}{% endfor %}{% endfor %}

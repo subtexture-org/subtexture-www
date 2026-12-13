@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-section="stack">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  {% include meta.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#text">Skip to the text</a>
+
+  <header class="top">
+    <a class="brand" href="{{ '/' | relative_url }}">subtexture</a>
+    <button class="menu" id="menu" aria-controls="side" aria-expanded="false">menu</button>
+    <nav class="top-links" aria-label="Site">
+      <a href="{{ '/docs/' | relative_url }}" aria-current="page">docs</a>
+      <a href="{{ '/ontology/' | relative_url }}">ontologies</a>
+      <a href="{{ '/agents/' | relative_url }}">for agents</a>
+      <a href="{{ site.github_org }}">github</a>
+    </nav>
+  </header>
+
+  <div class="frame">
+    <nav class="side" id="side" aria-label="Reference docs">
+      {% if page.app and site.data.docs_nav and site.data.docs_nav[page.app] %}
+      {% assign app_info = site.data.repos | where: "slug", page.app | first %}
+      <h2>{{ app_info.title | default: page.app }}</h2>
+      <ul data-section="stack">
+        {% for doc in site.data.docs_nav[page.app] %}
+        <li{% if page.url == doc.url %} class="here"{% endif %}><a href="{{ doc.url | relative_url }}"{% if page.url == doc.url %} aria-current="page"{% endif %}>{{ doc.title }}</a></li>
+        {% endfor %}
+      </ul>
+
+      {% if app_info %}
+      <h2>Links</h2>
+      <ul data-section="stack">
+        {% if app_info.stack_url %}<li><a href="{{ app_info.stack_url | relative_url }}">Architecture overview</a></li>{% endif %}
+        {% if app_info.ontology %}<li><a href="{{ app_info.ontology | relative_url }}">Ontology</a></li>{% endif %}
+        <li><a href="{{ site.github_org }}/{{ app_info.repo }}">GitHub repository</a></li>
+      </ul>
+      {% endif %}
+      {% endif %}
+
+      <h2>All reference docs</h2>
+      <ul data-section="stack">
+        <li{% if page.url == "/docs/" %} class="here"{% endif %}><a href="{{ '/docs/' | relative_url }}">Docs index</a></li>
+        {% for r in site.data.repos %}
+        <li{% if page.app == r.slug %} class="here"{% endif %}><a href="{{ '/docs/' | append: r.slug | append: '/' | relative_url }}">{{ r.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <main id="text">
+      <article>
+        <header>
+          <h1>{{ page.title }}</h1>
+        </header>
+        {{ content }}
+        {% if page.source_repo and page.source_path %}
+        <hr>
+        <p style="font-size:0.85rem;color:#666;">
+          Source: <a href="{{ site.github_org }}/{{ page.source_repo }}/blob/main/{{ page.source_path }}"><code>{{ page.source_repo }}/{{ page.source_path }}</code></a>{% if page.source_sha %} (<code>{{ page.source_sha }}</code>){% endif %}.
+        </p>
+        {% endif %}
+      </article>
+    </main>
+  </div>
+
+  <script>
+    var menu = document.getElementById('menu');
+    var side = document.getElementById('side');
+    menu.addEventListener('click', function () {
+      var open = side.classList.toggle('open');
+      menu.setAttribute('aria-expanded', open);
+      menu.textContent = open ? 'close' : 'menu';
+    });
+  </script>
+</body>
+</html>

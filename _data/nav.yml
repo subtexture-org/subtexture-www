@@ -1,0 +1,38 @@
+# The sidebar. Each section has a title, a key and a list of pages, in reading order.
+# The key gives the section its one colour. A page's "mark" is the one word in its title
+# that the sidebar shows in that colour. The home page is not listed: the name at the top
+# left leads there. The agents' index at /llms.txt and the sitemap are built from this list.
+- title: Concepts
+  key: architecture
+  pages:
+    - { title: '"Familiars", not "Agents"', url: "/concepts/familiar/" }
+    - { title: "Substrate, harness, and sub-harness", url: "/concepts/sub-harness/" }
+    - { title: "Three kinds of memory", url: "/concepts/memory/" }
+    - { title: "Taste, preference, and alignment", url: "/concepts/taste/" }
+    - { title: "Sub-harness superpowers", url: "/concepts/superpowers/" }
+- title: The subtexture stack
+  key: stack
+  pages:
+    - { title: "Subtexture Manifesto", url: "/stack/manifesto/" }
+    - { title: "Architectural guide", url: "/stack/" }
+    - { title: "Ontology-driven design", url: "/stack/ontology/", sub: true }
+    - { title: "Security, identity, and permissions", url: "/stack/security/", sub: true }
+    - { title: "Model integrations", url: "/stack/models/", sub: true }
+    - { title: "git-lex", url: "/stack/git-lex/", subhead: "à la carte" }
+    - { title: "ravel", url: "/stack/ravel/" }
+    - { title: "pan", url: "/stack/pan/" }
+    - { title: "punctum", url: "/stack/punctum/" }
+    - { title: "syrinx", url: "/stack/syrinx/", subhead: "infrastructure" }
+    - { title: "horae", url: "/stack/horae/" }
+    - { title: "tessera and calamus", url: "/stack/tessera/" }
+    - { title: "iris and arke", url: "/stack/iris/" }
+    - { title: "subtexture-ui", url: "/stack/subtexture-ui/", subhead: "interfaces" }
+    - { title: "copia-ui", url: "/stack/copia-ui/" }
+    - { title: "git-lex kit system", url: "/stack/kits/", subhead: "kits" }
+    - { title: "git-lex-kit-soul", url: "/stack/git-lex-kit-soul/" }
+    - { title: "git-lex-kit-copia", url: "/stack/git-lex-kit-copia/" }
+- title: For agents
+  key: agents
+  pages:
+    - { title: "Read this first", mark: "first", url: "/agents/" }
+    - { title: "Installing the stack", mark: "Installing", url: "/agents/install/" }

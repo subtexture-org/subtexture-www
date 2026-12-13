@@ -1,0 +1,137 @@
+# Declarative manifest of subtexture-org repositories synced into /docs/<slug>/.
+# Used by scripts/sync_external.py (both --local dev preview and --remote CI builds).
+- slug: subtexture
+  repo: subtexture
+  title: subtexture CLI
+  group: CLI
+  summary: Top-level installer, daemon supervisor, auth manager, and base ontology.
+  stack_url: /stack/
+  ontology: /ontology/subtexture/
+
+- slug: git-lex
+  repo: git-lex
+  title: git-lex
+  group: Stores
+  summary: Git-backed Markdown, YAML frontmatter, and OWL/SHACL knowledge graph store.
+  stack_url: /stack/git-lex/
+  ontology: /ontology/git-lex/
+
+- slug: ravel
+  repo: ravel
+  title: ravel
+  group: Stores
+  summary: Cross-harness conversation transcript graph and hierarchical biography.
+  stack_url: /stack/ravel/
+  ontology: /ontology/ravel/
+
+- slug: pan
+  repo: pan
+  title: pan
+  group: Stores
+  summary: Local content-addressed media store with XMP metadata and perceptual vectors.
+  stack_url: /stack/pan/
+  ontology: /ontology/pan/
+
+- slug: punctum
+  repo: punctum
+  title: punctum
+  group: Stores
+  summary: Sovereign personal preference engine built over pan vectors.
+  stack_url: /stack/punctum/
+  ontology: /ontology/punctum/
+
+- slug: syrinx
+  repo: syrinx
+  title: syrinx
+  group: Infrastructure
+  summary: Federated SPARQL query router across all running local stores.
+  stack_url: /stack/syrinx/
+
+- slug: horae
+  repo: horae
+  title: horae
+  group: Infrastructure
+  summary: Durable local async work queue for media generation and long-running jobs.
+  stack_url: /stack/horae/
+  ontology: /ontology/horae/
+
+- slug: tessera
+  repo: tessera
+  title: tessera
+  group: Infrastructure
+  summary: Shared Rust library for Ed25519 identity tokens, service grants, and graph ACLs.
+  stack_url: /stack/tessera/
+
+- slug: calamus
+  repo: calamus
+  title: calamus
+  group: Infrastructure
+  summary: Shared Rust library for OWL 2 QL query rewriting and RDF vocabulary helpers.
+  stack_url: /stack/tessera/
+
+- slug: iris
+  repo: iris
+  title: iris
+  group: Infrastructure
+  summary: Unified perception and model gateway for local MLX and remote GPU models.
+  stack_url: /stack/iris/
+
+- slug: arke
+  repo: arke
+  title: arke
+  group: Infrastructure
+  summary: Model server router and load switcher sitting behind iris.
+  stack_url: /stack/iris/
+
+- slug: subtexture-ui
+  repo: subtexture-ui
+  title: subtexture-ui
+  group: Interfaces
+  summary: Whole-stack browser admin interface across stores and familiars.
+  stack_url: /stack/subtexture-ui/
+
+- slug: copia
+  repo: copia
+  title: copia-ui
+  group: Interfaces
+  summary: One-to-one interactive workspace for human-familiar collaboration.
+  stack_url: /stack/copia-ui/
+
+- slug: punctum-ui
+  repo: punctum-ui
+  title: punctum-ui
+  group: Interfaces
+  summary: Pairwise preference training and calibration browser app.
+  stack_url: /stack/punctum/
+
+- slug: git-lex-kit-base
+  repo: git-lex-kit-base
+  title: git-lex-kit-base
+  group: Kits
+  summary: Core git-lex ontology, SHACL shapes, and base repository structure.
+  stack_url: /stack/kits/
+  ontology: /ontology/git-lex/
+
+- slug: git-lex-kit-soul
+  repo: git-lex-kit-soul
+  title: git-lex-kit-soul
+  group: Kits
+  summary: Familiar home base kit — identity, journal, notes, pursuits, and harness hooks.
+  stack_url: /stack/git-lex-kit-soul/
+  ontology: /ontology/soul/
+
+- slug: git-lex-kit-copia
+  repo: git-lex-kit-copia
+  title: git-lex-kit-copia
+  group: Kits
+  summary: Shared human-familiar creative collaboration kit — beings, places, outfits, briefs.
+  stack_url: /stack/git-lex-kit-copia/
+  ontology: /ontology/copia/
+
+- slug: git-lex-kit-squad
+  repo: git-lex-kit-squad
+  title: git-lex-kit-squad
+  group: Kits
+  summary: Multi-familiar squad roster, conventions, and shared coordination vocabulary.
+  stack_url: /stack/kits/
+  ontology: /ontology/squad/

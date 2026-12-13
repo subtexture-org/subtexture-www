@@ -1,0 +1,19 @@
+title: subtexture
+description: A sub-harness for long-lived agents, and one working implementation of it.
+url: https://subtexture.org
+baseurl: ""
+markdown: kramdown
+github_org: https://github.com/subtexture-org
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "doc"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - scripts

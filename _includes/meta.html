@@ -1,0 +1,51 @@
+{% comment %} What a search engine, a link preview or an agent reads about this page. {% endcomment %}
+{% assign about = page.description | default: page.summary | default: site.description %}
+{% assign here = page.url | absolute_url %}
+<meta name="description" content="{{ about | escape }}">
+<link rel="canonical" href="{{ here }}">
+<link rel="alternate" type="text/plain" href="{{ '/llms.txt' | absolute_url }}" title="Index of this site for agents">
+<link rel="sitemap" type="application/xml" href="{{ '/sitemap.xml' | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="{% if page.url == '/' %}website{% else %}article{% endif %}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ about | escape }}">
+<meta property="og:url" content="{{ here }}">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#site",
+      "url": "{{ site.url }}/",
+      "name": {{ site.title | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "inLanguage": "en"
+    },
+    {
+      "@type": "{% if page.repo %}TechArticle{% elsif page.url == '/' %}WebPage{% else %}Article{% endif %}",
+      "@id": "{{ here }}#page",
+      "url": "{{ here }}",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ about | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": { "@id": "{{ site.url }}/#site" }{% if page.repo %},
+      "about": {
+        "@type": "SoftwareSourceCode",
+        "name": {{ page.title | jsonify }},
+        "description": {{ about | jsonify }},
+        "codeRepository": "{{ site.github_org }}/{{ page.repo }}"
+      }{% endif %}
+    }{% if section_title != "" and page.url != "/" %},
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ site.title | jsonify }}, "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": {{ section_title | jsonify }}, "item": "{{ section_first.url | absolute_url }}" }{% if section_first.url != page.url %},
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": "{{ here }}" }{% endif %}
+      ]
+    }{% endif %}
+  ]
+}
+</script>

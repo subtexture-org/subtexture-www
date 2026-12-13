@@ -1,0 +1,23 @@
+{% comment %}
+  Decoration only: three sheets of colour that lie over the page and slide past each other as
+  the page scrolls. They multiply with the black text, so the text stays black and readable.
+  Hidden from assistive technology, and still for anyone who asks for reduced motion.
+{% endcomment %}
+<div class="overlay" aria-hidden="true">
+  <span class="sheet one"></span>
+  <span class="sheet two"></span>
+  <span class="sheet three"></span>
+</div>
+<script>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var root = document.documentElement, waiting = false;
+    function place() {
+      root.style.setProperty('--scroll', window.scrollY);
+      waiting = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!waiting) { waiting = true; requestAnimationFrame(place); }
+    }, { passive: true });
+  })();
+</script>

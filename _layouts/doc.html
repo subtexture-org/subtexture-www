@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+{% include where.html %}
+<html lang="en" data-section="{{ section_key }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.url != "/" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  {% include meta.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#text">Skip to the text</a>
+
+  <header class="top">
+    <a class="brand" href="{{ '/' | relative_url }}">subtexture</a>
+    <button class="menu" id="menu" aria-controls="side" aria-expanded="false">menu</button>
+    <nav class="top-links" aria-label="Site">
+      <a href="{{ '/docs/' | relative_url }}">docs</a>
+      <a href="{{ '/ontology/' | relative_url }}">ontologies</a>
+      <a href="{{ '/agents/' | relative_url }}">for agents</a>
+      <a href="{{ site.github_org }}">github</a>
+    </nav>
+  </header>
+
+  {% if page.overlay %}{% include overlay.html %}{% endif %}
+
+  <div class="frame">
+    <nav class="side" id="side" aria-label="Sections">
+      {% for section in site.data.nav %}
+      <h2>{{ section.title }}</h2>
+      <ul data-section="{{ section.key }}">
+        {% for item in section.pages %}
+        {% assign label = item.title %}
+        {% if item.mark %}{% assign marked = item.mark | prepend: "<mark>" | append: "</mark>" %}{% assign label = item.title | replace_first: item.mark, marked %}{% endif %}
+        {% if item.subhead %}<li class="subhead">{{ item.subhead }}</li>{% endif %}
+        {% assign li_class = "" %}
+        {% if page.url == item.url %}{% assign li_class = li_class | append: " here" %}{% endif %}
+        {% if item.sep %}{% assign li_class = li_class | append: " sep" %}{% endif %}
+        {% if item.sub %}{% assign li_class = li_class | append: " under" %}{% endif %}
+        {% assign li_class = li_class | strip %}
+        <li{% if li_class != "" %} class="{{ li_class }}"{% endif %}><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </nav>
+
+    <main id="text">
+      <article>
+        <header>
+          <h1>{{ page.title }}</h1>
+          {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+        </header>
+        {{ content }}
+        {% if page.repo %}<p>Read the <a href="{{ '/docs/' | append: page.repo | append: '/' | relative_url }}">{{ page.repo }} reference docs</a> or browse the <a href="{{ site.github_org }}/{{ page.repo }}">{{ page.repo }} repository</a> on GitHub.</p>{% endif %}
+      </article>
+    </main>
+  </div>
+
+  <script>
+    // The sidebar is a drawer on narrow screens; the button opens and closes it.
+    var menu = document.getElementById('menu');
+    var side = document.getElementById('side');
+    menu.addEventListener('click', function () {
+      var open = side.classList.toggle('open');
+      menu.setAttribute('aria-expanded', open);
+      menu.textContent = open ? 'close' : 'menu';
+    });
+  </script>
+</body>
+</html>

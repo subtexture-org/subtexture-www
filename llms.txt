@@ -1,0 +1,24 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+Subtexture is a set of separate programs. git-lex, ravel and pan each work alone; the rest need the whole stack. It is a working system shown as it stands, not a supported product. Each program's README is the authority on installing it.
+
+- [{{ site.title }}]({{ '/' | absolute_url }}): {{ site.description }}
+{% for section in site.data.nav %}
+## {{ section.title }}
+{% for item in section.pages %}{% assign p = site.pages | where: "url", item.url | first %}{% assign desc = p.description | default: p.summary %}
+- [{{ item.title }}]({{ item.url | absolute_url }}){% if desc %}: {{ desc }}{% endif %}{% endfor %}
+{% endfor %}
+## Reference docs
+- [Reference docs index]({{ '/docs/' | absolute_url }}): READMEs and operator reference synced from each subtexture-org repository.
+{% for r in site.data.repos %}- [{{ r.title }}]({{ '/docs/' | append: r.slug | append: '/' | absolute_url }}): {{ r.summary }}
+{% endfor %}
+## Ontologies
+- [Subtexture ontologies]({{ '/ontology/' | absolute_url }}): Published OWL 2 / RDF 1.2 vocabularies and term pages.
+- [Compact schema digest]({{ '/ontology/subtexture_shape.md' | absolute_url }}): Startup schema summary for LLM context windows.
+- [Unified Turtle graph]({{ '/ontology/subtexture_unified.ttl' | absolute_url }}): Complete merged ontology in Turtle.
